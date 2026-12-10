@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सुनिती ऑनलाईन विवाह केंद्र</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#fff8f0;color:#44202c}
+header{background:#70243b;color:white;text-align:center;padding:30px 12px}
+h1{font-size:27px}
+header p{color:#ffe4a8}
+main{max-width:750px;margin:auto;padding:18px}
+section{background:white;padding:20px;margin:15px 0;border-radius:14px}
+h2{color:#70243b}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc;border-radius:7px;box-sizing:border-box}
+button,.btn{background:#70243b;color:white;padding:13px 20px;border:0;border-radius:25px;text-decoration:none;display:inline-block;font-size:16px}
+footer{text-align:center;background:#70243b;color:white;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌸 सुनिती ऑनलाईन विवाह केंद्र</h1>
+<p>SUNNITI ONLINE VIVAH KENDRA</p>
+<h3>विश्वासाची नाती, सुखी संसाराची सुरुवात!</h3>
+</header>
+<main>
+<section>
+<h2>आपले स्वागत आहे!</h2>
+<p>महाराष्ट्रातील सर्व समाजांसाठी वधू-वर परिचय नोंदणी केंद्र.</p>
+<a class="btn" href="#register">नोंदणी करा</a>
+</section>
+<section id="register">
+<h2>वधू-वर नोंदणी फॉर्म</h2>
+<form id="registration">
+<label>नोंदणी कोणासाठी?</label>
+<select id="type" required>
+<option value="">निवडा</option>
+<option>वधू</option>
+<option>वर</option>
+</select>
+<label>पूर्ण नाव</label>
+<input id="name" required>
+<label>जन्मतारीख</label>
+<input id="dob" type="date" required>
+<label>शिक्षण</label>
+<input id="education">
+<label>समाज / जात (ऐच्छिक)</label>
+<input id="community">
+<label>व्यवसाय</label>
+<input id="job">
+<label>जिल्हा / शहर</label>
+<input id="city" required>
+<label>मोबाईल नंबर</label>
+<input id="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required>
+<label>इतर माहिती</label>
+<textarea id="details"></textarea>
+<p><input type="checkbox" id="adult" required> मी 18 वर्षांवरील आहे.</p>
+<p><input type="checkbox" id="consent" required> माझी माहिती WhatsApp द्वारे पाठवण्यास मी संमती देतो/देते.</p>
+<button type="submit">WhatsApp वर नोंदणी पाठवा</button>
+</form>
+</section>
+<section>
+<h2>संपर्क</h2>
+<p>WhatsApp: 7738337217</p>
+<a class="btn" href="https://wa.me/917738337217">WhatsApp संपर्क</a>
+</section>
+<section>
+<h2>गोपनीयता</h2>
+<p>आपली माहिती सार्वजनिक केली जाणार नाही. फोटो किंवा बायोडाटा इतरांना देण्यापूर्वी स्पष्ट संमती घेतली जाईल. आधार, PAN, बँक तपशील किंवा OTP पाठवू नका.</p>
+</section>
+</main>
+<footer>© सुनिती ऑनलाईन विवाह केंद्र</footer>
+<script>
+document.getElementById('registration').addEventListener('submit',function(e){
+e.preventDefault();
+const dob=new Date(document.getElementById('dob').value+'T00:00:00');
+const today=new Date();
+let age=today.getFullYear()-dob.getFullYear();
+if(today.getMonth()<dob.getMonth()||(today.getMonth()===dob.getMonth()&&today.getDate()<dob.getDate()))age--;
+if(age<18){alert('नोंदणीसाठी वय 18 वर्षे पूर्ण असणे आवश्यक आहे.');return;}
+let msg='सुनिती ऑनलाईन विवाह केंद्र नोंदणी%0A';
+['type','name','dob','education','community','job','city','phone','details'].forEach(id=>{
+let el=document.getElementById(id);
+if(el.value)msg+=encodeURIComponent(el.previousElementSibling?.textContent||id)+': '+encodeURIComponent(el.value)+'%0A';
+});
+window.open('https://wa.me/917738337217?text='+msg,'_blank');
+});
+</script>
+</body>
+</html>
